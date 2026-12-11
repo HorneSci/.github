@@ -1,0 +1,36 @@
+name: jira-feed
+
+# Manual only for now. Add a schedule (for example cron "17 * * * *") once a dry run looks right.
+on:
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "Window in minutes (blank = since the last successful run)"
+        required: false
+      dry_run:
+        description: "Print the digest without posting"
+        type: boolean
+        default: true
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and post the digest
+        env:
+          JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+          JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
+          SLACK_WEBHOOK_URL: ${{ secrets.JIRA_FEED_WEBHOOK }}
+          GITHUB_TOKEN: ${{ github.token }}
+          MINUTES: ${{ inputs.minutes }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          args=()
+          if [ -n "$MINUTES" ]; then args+=(--minutes "$MINUTES"); fi
+          if [ "$DRY_RUN" != "true" ]; then args+=(--post); fi
+          python3 -I .github/scripts/jira_feed.py "${args[@]}"

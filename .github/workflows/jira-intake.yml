@@ -1,0 +1,36 @@
+name: jira-intake
+
+# Manual only. Scopes KAN tickets labeled agent:intake and posts each proposal as a comment.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Print proposals without commenting or changing labels"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -m pip install anthropic
+      - name: Scope the waiting asks
+        env:
+          JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+          JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          INTAKE_MODEL: ${{ vars.INTAKE_MODEL }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            python3 -I .github/scripts/jira_intake.py
+          else
+            python3 -I .github/scripts/jira_intake.py --apply
+          fi
