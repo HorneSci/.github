@@ -2,8 +2,7 @@
 
 ## What posts, and where
 
-One digest an hour in **#engineering-feed**, the channel #technical-team's description already points to for
-automated updates. Nothing posts when nothing changed. It lists, in this order:
+One digest an hour in the Slack channel the team uses for automated engineering updates. Nothing posts when nothing changed. It lists, in this order:
 
 1. Epics that changed status (for example Sentinel moved to In Review).
 2. Tickets that moved to Done, grouped by epic.
@@ -21,7 +20,7 @@ The workflow `.github/workflows/jira-feed.yml` only runs by hand and posts nothi
 To turn it on:
 
 1. Add repo secrets `JIRA_EMAIL`, `JIRA_API_TOKEN` (an Atlassian API token for a service account that can read KAN)
-   and `JIRA_FEED_WEBHOOK` (an incoming webhook for #engineering-feed).
+   and `JIRA_FEED_WEBHOOK` (an incoming webhook for that channel).
 2. Run it once by hand with `dry_run` true and read the output.
 3. Add the hourly schedule.
 

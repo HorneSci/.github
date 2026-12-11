@@ -7,7 +7,7 @@ The same text lives in Jira as KAN-74. Copy it into a new ticket's description.
 What should be true when this is done, and why it matters. One or two sentences.
 
 ## Done when
-- A check a reviewer can run or read, for example "hst-sentinel CI passes with the new test"
+- A check a reviewer can run or read, for example "the repo's CI passes with the new test"
 - Another check
 
 ## Context
@@ -17,7 +17,7 @@ What should be true when this is done, and why it matters. One or two sentences.
 
 ## Limits
 - What not to touch, for example "no schema changes", "no new dependencies"
-- Anything that needs a person, for example "talk to Victor before changing the scorer"
+- Anything that needs a person, for example "talk to the area's owner before changing the scorer"
 
 ## Autonomy
 One of: research | draft-pr | pr

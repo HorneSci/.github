@@ -15,7 +15,7 @@ them by hand, so some were never picked up. The sync below makes sure each one g
 
 It leaves alone:
 
-- issues that started in Jira (the hst-scoreboard mirror marks them with `<!-- hornesci-jira-mirror: KEY -->`),
+- issues that started in Jira (a Jira-to-GitHub mirror marks them with `<!-- hornesci-jira-mirror: KEY -->`),
 - issues labeled `no-jira`,
 - pull requests and archived repos.
 

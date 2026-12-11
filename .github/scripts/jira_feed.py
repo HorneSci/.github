@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Post a roadmap-level Jira digest to #engineering-feed.
+"""Post a roadmap-level Jira digest to the team's Slack engineering feed.
 
 Each run covers the minutes since the last successful run and posts one Slack
 message with: epics that changed status, tickets moved to Done (grouped by epic),
@@ -9,7 +9,7 @@ proposal (agent:proposed). Posts nothing when nothing changed.
 Dry run is the default: it prints the message and posts nothing.
 
 Env (plus the JIRA_* variables in jira_common.py):
-  SLACK_WEBHOOK_URL  incoming webhook for #engineering-feed (not needed for a dry run)
+  SLACK_WEBHOOK_URL  incoming webhook for the feed channel (not needed for a dry run)
   GITHUB_TOKEN, GITHUB_REPOSITORY, GITHUB_RUN_ID  set by Actions, used to find the last successful run
   FEED_WORKFLOW      default jira-feed.yml
 """

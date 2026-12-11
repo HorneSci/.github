@@ -7,7 +7,7 @@ For every open issue (not pull requests) in the org's active repos:
     hourly digest shows it;
   - if its GitHub issue was closed, move the KAN ticket to Done with a comment.
 
-It skips issues that already started life in Jira (the hst-scoreboard mirror
+It skips issues that already started life in Jira (the Jira-to-GitHub mirror
 marker `<!-- hornesci-jira-mirror: KEY -->`), issues labeled no-jira, and
 archived repos. It never edits a ticket's description, assignee or priority
 after creation, and never reopens anything.

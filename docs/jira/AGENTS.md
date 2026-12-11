@@ -1,6 +1,6 @@
 # Working HorneSci Jira tickets as an agent
 
-This is for any AI agent (Claude Code, Fleet, hornecode or another) that picks up work from Jira project KAN.
+This is for any AI agent (Claude Code or another) that picks up work from Jira project KAN.
 
 ## Pick up
 
