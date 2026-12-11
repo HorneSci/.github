@@ -1,0 +1,39 @@
+name: github-issues-sync
+
+# Manual only until someone turns on the schedule below.
+# Makes a KAN ticket for every open GitHub issue in the org that Jira does not track yet,
+# and moves the ticket to Done when the GitHub issue closes.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Print what would change without touching Jira"
+        type: boolean
+        default: true
+  # schedule:
+  #   - cron: "17 * * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Sync GitHub issues to Jira
+        env:
+          JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+          JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
+          GH_TOKEN: ${{ secrets.ORG_ISSUES_TOKEN }}
+          GH_REPOS: ${{ vars.GH_REPOS }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            python3 -I .github/scripts/github_issues_to_jira.py
+          else
+            python3 -I .github/scripts/github_issues_to_jira.py --apply
+          fi

@@ -60,3 +60,13 @@ To Do, In Progress, Waitlisted, In Review, Done.
 ## Slack
 
 See `slack-sync.md`. In short: one hourly digest in #engineering-feed with roadmap-level changes only.
+
+## GitHub issues
+
+See `github-sync.md`. In short: every open GitHub issue in the org gets a KAN ticket labeled `github` and
+`agent:intake`, and the ticket moves to Done when the issue closes. Label an issue `no-jira` to leave it out.
+
+## Cancelled work
+
+KAN has no Cancelled status. To cancel a ticket, move it to Done, add the label `cancelled`, and comment why.
+Search `labels = cancelled` to see what was dropped.
